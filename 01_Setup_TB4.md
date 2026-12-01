@@ -102,7 +102,9 @@ After configuring the network, the Overhead Pi should be able to run `ssh ubuntu
 1. First, the Overhead Pi and its robot must be on the same `ROS_DOMAIN_ID`; nodes on different domains cannot see each other. Set the TB4's `ROS_DOMAIN_ID` and `ROBOT_NAMESPACE` with `turtlebot4-setup`, which saves the settings and applies them to the TB4's services and the Create 3. Then set the same `ROS_DOMAIN_ID` on the Overhead Pi (see the instructions and figure below).
 
     * On the TB4's Pi terminal (after SSHing into it from the Overhead Pi with `ssh ubuntu@192.168.185.3`):
+        
         * Type `turtlebot4-setup` $\rightarrow$ `ROS Setup` $\rightarrow$ `Bash Setup` $\rightarrow$ `ROS_DOMAIN_ID` (if it shows 0, change it to 1 and press Enter) $\rightarrow$ `ROBOT_NAMESPACE` (change it to `/tb_0X`, where X is the robot's node number, and press Enter) $\rightarrow$ `Save` $\rightarrow$ `Apply Settings` $\rightarrow$ `Exit`.
+
 ![](./Images/VerifyIDNameSpace.png)
 
         * After reconnecting, type `echo $ROS_DOMAIN_ID` and `echo $ROBOT_NAMESPACE` to confirm the new values.
