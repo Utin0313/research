@@ -71,7 +71,7 @@ After enabling passwordless SSH, the process is the same as in the previous sect
 
 ![](./Images/Section3.png)
 
-Since the control network can host up to 100 devices, we can also use multiple TB4s to enhance our data collection. As in the previous section, set up another Overhead Pi and TB4 (see [Setting Up TurtleBot 4](https://github.com/Utin0313/research/blob/main/01_Setup_TB4.md)), giving the new TB4 the same `ROS_DOMAIN_ID` but a different `ROBOT_NAMESPACE` (e.g., `/tb_02`). Then find the second Overhead Pi's MAC address by running `cat /sys/class/net/wlan0/address` in its terminal, and save this MAC address and its IP in the control network router (see [Control Network Access Point](https://github.com/Utin0313/research/blob/main/01_Control_Network.md)).
+Since the control network can host up to 100 devices, we can also use multiple TB4s to enhance our data collection. As in the previous section, set up another Overhead Pi and TB4 (see [Setting Up TurtleBot 4](https://github.com/Utin0313/research/blob/main/01_Setup_TB4.md)), giving the new TB4 the same `ROS_DOMAIN_ID` but a different `ROBOT_NAMESPACE` (e.g., `/tb_02`, and so on `/tn_0X`). Then find the second Overhead Pi's MAC address by running `cat /sys/class/net/wlan0/address` in its terminal, and save this MAC address and its IP in the control network router (see [Control Network Access Point](https://github.com/Utin0313/research/blob/main/01_Control_Network.md)).
 
 To check that all the Overhead Pi nodes are synchronized:
 * cd into the script directory $\rightarrow$ run the built-in script `python3 grid_walk.py -m 2 -n 2`.
