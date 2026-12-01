@@ -53,7 +53,7 @@ Since these movement scripts are already developed, running them is a third veri
 
 This section extends the previous one. Instead of controlling the TB4 directly from the Overhead Pi, we now link our Testbed Controller (TC) on top of the Overhead Pi, so that tests are scalable, repeatable, and automated, as our lab intends. To do this, we need to add the Overhead Pi to our control network (`ucanlab_control`), which assigns addresses with DHCP (see [Control Network Access Point](https://github.com/Utin0313/research/blob/main/01_Control_Network.md)). To add the Overhead Pi, we reserve its IP using its Medium Access Control (MAC) address. There are two ways to find the MAC address: follow the instructions in Chapter 3 (i.e., with the core Testbed_Controller GitHub repo cloned), or type `cat /sys/class/net/wlan0/address` in the Overhead Pi's terminal, which prints the Pi's MAC address. Enter this MAC address and the IP assigned to the Overhead Pi in the control network router, then click Apply (see the image below for details).
 
-[... Image Slot]
+![](./Images/Section2.png)
 
 The TC has the default **IP: 10.1.1.1** and is already connected to the control network (see Chapter 1). To verify that the TC can reach the Overhead Pi, run `bash verify_nodes.sh` on the TC; the Overhead Pi's status will appear as `up` if everything is set up correctly. Next, enable passwordless SSH from the TC to the Overhead Pi (see Chap. 3). Assuming an SSH key has already been generated on the TC, type:
 
