@@ -64,7 +64,17 @@ After enabling passwordless SSH, the process is the same as in the previous sect
 
 ### Video Demonstration
 
-[... Video Slot]
+[](https://github.com/user-attachments/assets/d691288b-1908-4031-9687-6a5d82885935)
+
+<video src="./Images/TB4_MoveForward_Wifi.mp4" controls width="100%"></video>
+
+*Video 1: `move_forward.py` run on the Overhead Pi (right) and the TB4's response (left).*
+
+[](https://github.com/user-attachments/assets/f3b1e9ac-a27e-4d92-bfc4-96ff57ff0030)
+
+<video src="./Images/TB4_MoveForward_Wifi.mp4" controls width="100%"></video>
+
+*Video 2: `rotate.py` run on the Overhead Pi (right) and the TB4's response (left).*
 
 
 ## Multi-Node TB4 with Testbed Controller (TC)

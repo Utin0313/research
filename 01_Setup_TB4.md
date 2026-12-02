@@ -111,7 +111,7 @@ After configuring the network, the Overhead Pi should be able to run `ssh ubuntu
 
             > **Note:** `export ROS_DOMAIN_ID=1` only changes the current shell. It does not change the TB4's running services or the Create 3, and it is lost after a reboot, so use `turtlebot4-setup` instead.
 
-            [... Image Slot]
+            ![](./Images/VerifyID_TB4.png)
 
     * On the Overhead Pi:
         * Type `echo $ROS_DOMAIN_ID` (if it prints 0 or nothing, set it to the same ID as the TB4's Pi) $\rightarrow$ Type `echo 'export ROS_DOMAIN_ID=1' >> ~/.bashrc` (saves the setting permanently) $\rightarrow$ Type `source ~/.bashrc` $\rightarrow$ Type `echo $ROS_DOMAIN_ID` (should print 1).
