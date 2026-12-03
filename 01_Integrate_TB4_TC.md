@@ -33,15 +33,11 @@ Since these movement scripts are already developed, running them is a third veri
 
 ### Video Demonstration
 
-https://github.com/user-attachments/assets/e2603081-0dc4-4625-9c72-027c48bb7d54
-
-<video src="./Images/TB4_MoveForward.mp4" controls width="100%"></video>
+https://github.com/user-attachments/assets/9d6cf277-6d75-4117-8b14-d527b1a5502a
 
 *Video 1: `move_forward.py` run on the Overhead Pi (right) and the TB4's response (left).*
 
-https://github.com/user-attachments/assets/6d56b77a-a58c-4b5f-b2c0-986d8998fd16
-
-<video src="./Images/TB4_Rotate.mp4" controls width="100%"></video>
+https://github.com/user-attachments/assets/45584a31-57e3-4ed8-9d9e-d8d7fc833b5c
 
 *Video 2: `rotate.py` run on the Overhead Pi (right) and the TB4's response (left).*
 
@@ -64,17 +60,13 @@ After enabling passwordless SSH, the process is the same as in the previous sect
 
 ### Video Demonstration
 
-[](https://github.com/user-attachments/assets/d691288b-1908-4031-9687-6a5d82885935)
+https://github.com/user-attachments/assets/5d03325a-1d7e-4709-bd63-ae116680c65f
 
-<video src="./Images/TB4_MoveForward_Wifi.mp4" controls width="100%"></video>
+*Video 1: `move_forward.py` run on the TC, where we **ssh** into the Overhead Pi (right) and the TB4's response (left).*
 
-*Video 1: `move_forward.py` run on the Overhead Pi (right) and the TB4's response (left).*
+https://github.com/user-attachments/assets/60564bb9-e177-4178-9f18-fd3954b3efbd
 
-[](https://github.com/user-attachments/assets/f3b1e9ac-a27e-4d92-bfc4-96ff57ff0030)
-
-<video src="./Images/TB4_MoveForward_Wifi.mp4" controls width="100%"></video>
-
-*Video 2: `rotate.py` run on the Overhead Pi (right) and the TB4's response (left).*
+*Video 2: `rotate.py` run on the TC, where we **ssh** into the Overhead Pi (right) and the TB4's response (left).*
 
 
 ## Multi-Node TB4 with Testbed Controller (TC)
@@ -88,7 +80,9 @@ To check that all the Overhead Pi nodes are synchronized:
 
 ### Video Demonstration
 
-[... Video Slot]
+https://github.com/user-attachments/assets/a2fb42e1-f66f-4f7d-81f4-3e47dd08a1b4
+
+*Video: `grid_walk.py` run on the TC, where we **ssh** into the Overhead Pi (right) and the TB4's response (left).*
 
 ---
 
