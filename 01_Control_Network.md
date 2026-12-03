@@ -164,13 +164,13 @@ New devices receive addresses from this pool starting at `10.1.1.100` (e.g., `10
 
 ### 4.3 DHCP reservation
 
-A DHCP (Dynamic Host Configuration Protocol) reservation makes the router always give the same IP address to a specific device, identified by its MAC (Medium Access Control) address. This is how each node (e.g., an Overhead Pi) keeps a fixed `10.1.1.x` address on the control network.
+A DHCP (Dynamic Host Configuration Protocol) reservation makes the router always give the same IP address to a specific device, identified by its MAC (Medium Access Control) address. This is how each node (e.g., a Raspberry Pi) keeps a fixed `10.1.1.x` address on the control network.
 
 1. Find the device's MAC address. On a Raspberry Pi, run `cat /sys/class/net/wlan0/address`.
 2. In **LAN Setup**, scroll down to **Address Reservation** and click **Add**.
 3. Enter the **IP Address** to reserve (e.g., `10.1.1.101`).
 4. Enter the device's **MAC Address**.
-5. Enter a **Device Name** (e.g., `overhead-pi-1`).
+5. Enter a **Device Name** (e.g., `raspberry pi x`).
 6. Click **Add**.
 
 | Before | After |
