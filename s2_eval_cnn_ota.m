@@ -1,6 +1,6 @@
 clc; clear; close all
 
-load("modClassNet_trained_adam_varSNR.mat") 
+load("SyntheticData_Adam_varSNR.mat") 
 otaDir = fullfile(tempdir, "ModClassDataFiles_OTA"); 
 
 otaDS = signalDatastore(otaDir, SignalVariableNames=["frame", "labels"]);
@@ -17,10 +17,10 @@ cm.RowSummary = 'row-normalized';
  
 
 % - ROC curve - (built in function)
-rocObj = rocmetrics(rxLabels, scores, modulationTypes); 
-rocObj.AUC
-figure 
-plot(rocObj)
+% rocObj = rocmetrics(rxLabels, scores, modulationTypes); 
+% rocObj.AUC
+% figure 
+% plot(rocObj)
 
 
 

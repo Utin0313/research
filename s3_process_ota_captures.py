@@ -14,7 +14,7 @@ from scipy.signal import welch, resample_poly
 cap_dir = 'iq_captures'
 out_file = 'ota_frames.npz'
 
-classes = ['BPSK', 'QPSK', '8PSK', '16QAM', 'GFSK', 'NOISE']
+classes = ['16QAM', '8PSK', 'BPSK', 'GFSK', 'NOISE', 'QPSK']   # MUST match ota_frames.npz
 sps = 8
 spf = 1024
 fs = 200e3
@@ -43,7 +43,7 @@ def estimateCenter(x, fs, fNorm, nfft=8192, halfband=60e3):
                  return_onesided=False)
 
     band = np.abs(f - fNorm) < halfband
-    Pb = np.clip(P[band] - np.mean(P), 0, None)  # remove noise floor
+    Pb = np.clip(P[band] - np.median(P), 0, None)  # remove noise floor
     if Pb.sum() == 0:
         return np.nan
     return np.sum(Pb * f[band]) / np.sum(Pb)
@@ -73,10 +73,10 @@ for fname in sorted(glob.glob(os.path.join(cap_dir, '*.dat'))):
         continue
 
     x = readIQfile(fname)
-    pk = max(np.max(np.abs(x.real)), np.max(np.abs(x.imag)))
+    pk = np.max(np.abs(x))
+    print(f'{os.path.basename(fname):16s} {len(x)/fsRx:5.1f} s peak {pk:.2f}')
     if pk > 0.95:
-        print(f'Warning: {fname} has peak {pk:.3f} > 0.95, skipping')
-        continue
+        print(f'    Warning: possible clipping') # Warning only, keep the file
 
     x = x[n0:]                                    # skip first 0.1 s
 
@@ -90,7 +90,7 @@ for fname in sorted(glob.glob(os.path.join(cap_dir, '*.dat'))):
     else:
         print(f'    {fname}: signal at {fOff/1e3:+.1f} kHz (offset {(fOff - fshift)/1e3:+.2f} kHz)')
 
-    x = x * np.exp(-1j * 2 * np.pi * fOff / fsRx * np.arange(len(x)))  # shift to baseband
+    x = x * np.exp(-1j * 2 * np.pi * fOff / fsRx * np.arange(len(x)))   # shift to baseband
     x = resample_poly(x, 1, deFac)                                      # decimate to 200 kHz
 
     chunk = 2 * spf                                                     # 2 frames at a time

@@ -27,10 +27,14 @@ d = np.load("ota_frames.npz")
 classes = list(d["classes"])
 x_train, y_train = d["x_train"], d["y_train"]
 x_val, y_val  = d["x_val"], d["y_val"]
-x_test, y_test = d["x_test"], d["y_test"]
+
+# Test on all the OTA frames, since the model never saw any of them. 
+x_test = np.concatenate([d["x_train"], d["x_val"], d["x_test"]])
+y_test = np.concatenate([d["y_train"], d["y_val"], d["y_test"]]) 
+
 
 # -- Load the model --
-model = tf.keras.models.load_model("modClassNet_ota.keras")
+model = tf.keras.models.load_model("SyntheticData_Adam.keras")
 
 
 # -- Predict on the test data --

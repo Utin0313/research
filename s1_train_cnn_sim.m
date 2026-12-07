@@ -5,8 +5,8 @@ modulationTypes = categorical(sort(["BPSK", "QPSK", "8PSK", "16QAM", "GFSK", "No
 
 % dataDir = "C:\Users\trinh\AppData\Local\Temp\ModClassDataFiles";
 % dataDir = "C:\Users\Austin Trinh\AppData\Local\Temp\ModClassDataFiles";
-dataDir = "C:\Users\Austin Trinh\AppData\Local\Temp\ModClassDataFiles_varSNR";
-
+% dataDir = "C:\Users\Austin Trinh\AppData\Local\Temp\ModClassDataFiles_varSNR";
+dataDir = "C:\Users\Austin Trinh\AppData\Local\Temp\ModClassDataFiles_OTA"; % Quasi-static
 
 fs = 200e3; 
 sps = 8;

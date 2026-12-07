@@ -31,7 +31,7 @@ from sklearn.metrics import ConfusionMatrixDisplay
 
 
 # -- Load data --
-d = np.load("ota_frames.npz")
+d = np.load("sim_frames.npz")
 classes = list(d["classes"])
 x_train, y_train = d["x_train"], d["y_train"]
 x_val, y_val  = d["x_val"], d["y_val"]
@@ -40,13 +40,12 @@ x_test, y_test = d["x_test"], d["y_test"]
 print(f"Classes: {classes}", f"x_train_shape: {x_train.shape}")
 
 
-
 # -- Hyperparameters --
 k = len(classes)
 initial_lr = 3e-4
 maxEpochs = 20
 miniBatchSize = 256 
-sps = 8                                          #samples per symbol (sps) = 8, each filter see sees one full symbol at a time (i.e., same as MATLAB's helperModClassCNN)
+sps = 8                                         #samples per symbol (sps) = 8, each filter see sees one full symbol at a time (i.e., same as MATLAB's helperModClassCNN)
 l2 = regularizers.l2(5e-5)                      #L2 regularization factor (i.e., a small penalty on large weights to reduce overfitting, MATLAB default with a factor of 1/2)
 
 # -- Build model (i.e., layer by layer) --
@@ -91,14 +90,13 @@ cb = [
         restore_best_weights=True
     ),
     callbacks.ModelCheckpoint(
-        "modClassNet_ota.keras",
+        "SyntheticData_Adam.keras",
         monitor='val_loss',
         save_best_only=True,
         verbose=1 
     ), 
 
 ]
-
 
 # -- Compile and fit (Make sure to used the GPU for this) --
 model.compile(optimizer=keras.optimizers.Adam(initial_lr), 
