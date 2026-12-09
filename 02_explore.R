@@ -14,6 +14,8 @@ features <- read_csv('/Users/Public/Documents/research/math455/data/features.csv
                      show_col_types = FALSE) %>% mutate(class = factor(class, levels = class_levels))
 
 # Long format for ggplot:: one row per (frame, feature).
+# pivot_longer() reshapes the data from features, into long format. Basically only have 2 columns 
+# features (e.g. peak_x2, peak_x4, etc.) and values (e.g., 0.249, 0.241, etc.). 
 long <- features %>%
   pivot_longer(all_of(feature_names), names_to = 'feature', values_to = 'value') %>%
   mutate(feature = factor(feature, levels = feature_names))
@@ -31,6 +33,12 @@ gp <- ggplot(long, aes(x = class, y = value, fill = class)) +
   theme(legend.position = 'none', axis.text.x = element_text(angle = 45, hjust = 1))
 plot(gp)
 ggsave('/Users/Public/Documents/research/math455/figures/02_boxplots.png', gp, width = 10, height = 5.5, dpi = 150)
+
+# -- Correlation --
+# Strongly correlated features; the lasso tends to keep only one of them.
+round(cor(features %>% select(all_of(feature_names))), 2)
+
+
 
 
 
