@@ -51,7 +51,7 @@ After flashing, the Overhead Pi does not have ROS 2 Jazzy Jalisco installed. The
 
 - **Communication (DDS):** ROS 2 nodes exchange messages through ROS 2's middleware, the Data Distribution Service (DDS). The Overhead Pi and the TB4 can only discover each other's topics if both run the same ROS 2 distribution (Jazzy), with the same DDS implementation (`RMW_IMPLEMENTATION`) and the same `ROS_DOMAIN_ID`.
 - **Framework:** ROS 2 is the framework that the TB4's high-level features (e.g., lidar-based mapping (SLAM), navigation (Nav2), camera vision) and our custom Python/C++ scripts are built on. Without it, we cannot complete the setup.
-- **Python scripting (`rclpy`):** ROS 2 provides `rclpy`, its client library for Python. Our movement scripts (e.g., `move_forward.py`, `rotate.py`) use `rclpy` to create ROS 2 nodes on the Overhead Pi, publish velocity commands to the TB4 (`/tb_02/cmd_vel_unstamped`), and subscribe to its odometry (`/tb_02/odom`). `rclpy` is included in the `ros-jazzy-ros-base` package installed below.
+- **Python scripting (`rclpy`):** ROS 2 provides `rclpy`, its client library for Python. Our movement scripts (e.g., `move_forward.py`, `rotate.py`) use `rclpy` to create ROS 2 nodes on the Overhead Pi, publish velocity commands to the TB4 (`/tb/cmd_vel_unstamped`), and subscribe to its odometry (`/tb/odom`). `rclpy` is included in the `ros-jazzy-ros-base` package installed below.
 
 Before starting the installation, make sure the Pi is booted with a monitor, keyboard, and mouse connected (as in the image in [Mobility Architecture](#mobility-architecture)), and that it is connected to the Internet, since `apt` needs an Internet connection to download packages and their dependencies. To install the software, follow the two sets of instructions below.
 
@@ -97,17 +97,17 @@ The Overhead Pi and the TB4's Pi still cannot communicate, even though all the s
 
 After configuring the network, the Overhead Pi should be able to run `ssh ubuntu@192.168.185.3` in its terminal. To finish verifying the setup, set and check `ROS_DOMAIN_ID` on both the Overhead Pi and the TB4's Pi, and `ROBOT_NAMESPACE` on the TB4's Pi, then check that the TB4's topics are visible from the Overhead Pi.
 
-> **Note:** A namespace adds a prefix to node, topic, and service names, which isolates robots in a multi-robot system. If two robots share the same `ROS_DOMAIN_ID`, they need different namespaces. Otherwise, their topics collide (e.g., both robots publish and subscribe to `/cmd_vel` and `/odom`), causing duplicate-node warnings and service conflicts. If each robot uses a different `ROS_DOMAIN_ID`, the namespaces can be the same. This document uses a shared domain ID, so each robot needs a unique namespace (e.g., `/tb_01`, `/tb_02`).
+> **Note:** A namespace adds a prefix to node, topic, and service names (e.g., `/odom` becomes `/tb/odom`). In this document, the namespace is fixed to `/tb` on every TB4, so the same scripts and commands work on any robot without changes. Normally, robots that share the same `ROS_DOMAIN_ID` need different namespaces. Otherwise, their topics collide (e.g., both robots subscribe to `/tb/cmd_vel_unstamped`, so one command moves both). This does not happen in our setup because each TB4 communicates only with its own Overhead Pi over a separate wired link (192.168.185.X), so it cannot see the other robots' topics. This holds only if the TB4's Pi is not also connected to the lab network (10.1.1.X), e.g., over Wi-Fi. If it is, give each robot a different `ROS_DOMAIN_ID` or namespace.
 
 1. First, the Overhead Pi and its robot must be on the same `ROS_DOMAIN_ID`; nodes on different domains cannot see each other. Set the TB4's `ROS_DOMAIN_ID` and `ROBOT_NAMESPACE` with `turtlebot4-setup`, which saves the settings and applies them to the TB4's services and the Create 3. Then set the same `ROS_DOMAIN_ID` on the Overhead Pi (see the instructions and figure below).
 
     * On the TB4's Pi terminal (after SSHing into it from the Overhead Pi with `ssh ubuntu@192.168.185.3`):
         
-        * Type `turtlebot4-setup` $\rightarrow$ `ROS Setup` $\rightarrow$ `Bash Setup` $\rightarrow$ `ROS_DOMAIN_ID` (if it shows 0, change it to 1 and press Enter) $\rightarrow$ `ROBOT_NAMESPACE` (change it to `/tb_0X`, where X is the robot's node number, and press Enter) $\rightarrow$ `Save` $\rightarrow$ `Apply Settings` $\rightarrow$ `Exit`.
+        * Type `turtlebot4-setup` $\rightarrow$ `ROS Setup` $\rightarrow$ `Bash Setup` $\rightarrow$ `ROS_DOMAIN_ID` (if it shows 0, change it to 1 and press Enter) $\rightarrow$ `ROBOT_NAMESPACE` (change it to `/tb`, the same on every TB4, and press Enter) $\rightarrow$ `Save` $\rightarrow$ `Apply Settings` $\rightarrow$ `Exit`.
         
           ![](./Images/VerifyIDNameSpace.png)
 
-        * After reconnecting, type `echo $ROS_DOMAIN_ID` and `echo $ROBOT_NAMESPACE` to confirm the new values.
+        * After reconnecting, type `echo $ROS_DOMAIN_ID` and `echo $ROBOT_NAMESPACE` to confirm the new values (should print `1` and `/tb`).
 
             > **Note:** `export ROS_DOMAIN_ID=1` only changes the current shell. It does not change the TB4's running services or the Create 3, and it is lost after a reboot, so use `turtlebot4-setup` instead.
 
@@ -120,7 +120,7 @@ After configuring the network, the Overhead Pi should be able to run `ssh ubuntu
 
 2. Second, verify that ROS 2 is correctly installed on the Overhead Pi (extending what we did in [Install Relevant Software](#install-relevant-software)) and that it can see the TB4's topics. Open a new terminal and follow the instructions below (see the figure for details):
 
-    * Type `source /opt/ros/jazzy/setup.bash` (loads the ROS 2 environment) $\rightarrow$ Type `echo $RMW_IMPLEMENTATION` on both the Overhead Pi and the TB4's Pi (the outputs must match; empty means the default, `rmw_fastrtps_cpp`) $\rightarrow$ Type `ros2 topic list | grep tb_02` (lists the sensor, velocity, and other topics published by the TB4 and the Create 3) $\rightarrow$ The software is correctly installed when all the relevant topics appear (e.g., `battery_state`, `cmd_audio`).
+    * Type `source /opt/ros/jazzy/setup.bash` (loads the ROS 2 environment) $\rightarrow$ Type `echo $RMW_IMPLEMENTATION` on both the Overhead Pi and the TB4's Pi (the outputs must match; empty means the default, `rmw_fastrtps_cpp`) $\rightarrow$ Type `ros2 topic list | grep /tb/` (lists the sensor, velocity, and other topics published by the TB4 and the Create 3) $\rightarrow$ The software is correctly installed when all the relevant topics appear (e.g., `/tb/battery_state`, `/tb/cmd_audio`).
 
          ![](./Images/VerifySoftware.png)
 
