@@ -50,7 +50,7 @@ frame_features <- function(z) {
     return(max(Mod(fft(c(zb^k, rep(0, 3 * spf))))) / sum(Mod(zb)^k))
   }
   
-  P <- Mod(Z)^2                                 # Powwe spectrum of the FULL frame (for flatness)
+  P <- Mod(Z)^2                                 # Power spectrum of the FULL frame (for flatness)
   
   return(c(
     peak_x2  = peak(2),                          # BPSK

@@ -6,7 +6,7 @@
 # -- Import library & default parameters --
 library(tidyverse)
 
-class_levels  <- c('16QAM', '8PSK', 'BPSK', 'GFSK', 'NOISE', 'QFSK')
+class_levels  <- c('16QAM', '8PSK', 'BPSK', 'GFSK', 'NOISE', 'QPSK')
 feature_names <- c('peak_x2', 'peak_x4', 'peak_x8', 'amp_sd', 'phase_sd', 'freq_sd', 'flatness')
 
 # mutate(class = factor(class, levels = class_levels)) replaces the class column with a factor.
@@ -22,7 +22,7 @@ long <- features %>%
 
 
 dir.create('/Users/Public/Documents/research/math455/figures', showWarnings = FALSE)
-
+http://127.0.0.1:24467/graphics/0071d943-cd72-467f-aae6-cfd240edb495.png
 # -- Main (Boxplots) -- 
 # One panel per feature, one box per class. 
 gp <- ggplot(long, aes(x = class, y = value, fill = class)) + 
